@@ -45,6 +45,10 @@ export default function PillarsSection() {
                 aspect={pillar.slot.aspect}
                 alt={pillar.slot.alt}
                 tone={pillar.slot.tone}
+                src={pillar.slot.src}
+                priority={pillar.slot.slot === "pillar-signal"}
+                quality={85}
+                sizes="(max-width: 860px) 100vw, 33vw"
               />
               <h3>{pillar.title}</h3>
               <p>{pillar.body}</p>

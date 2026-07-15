@@ -7,11 +7,11 @@ type PlaceholderImageProps = {
   alt: string;
   tone?: "dark" | "light";
   className?: string;
+  src?: string;
+  priority?: boolean;
+  quality?: number;
+  sizes?: string;
 };
-
-function envVarName(slot: string) {
-  return `NEXT_PUBLIC_IMG_${slot.toUpperCase().replace(/-/g, "_")}`;
-}
 
 export default function PlaceholderImage({
   slot,
@@ -20,14 +20,25 @@ export default function PlaceholderImage({
   alt,
   tone = "dark",
   className,
+  src,
+  priority = false,
+  quality = 85,
+  sizes,
 }: PlaceholderImageProps) {
-  const imageUrl = process.env[envVarName(slot)];
   const aspectRatio = aspect.replace("/", " / ");
 
-  if (imageUrl) {
+  if (src) {
     return (
       <div className={className} style={{ position: "relative", aspectRatio }}>
-        <Image src={imageUrl} alt={alt} fill style={{ objectFit: "cover" }} />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          quality={quality}
+          sizes={sizes}
+          style={{ objectFit: "cover" }}
+        />
       </div>
     );
   }
