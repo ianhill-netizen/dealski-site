@@ -1,0 +1,75 @@
+import Image from "next/image";
+
+type PlaceholderImageProps = {
+  slot: string;
+  prompt: string;
+  aspect: "4/3" | "1/1";
+  alt: string;
+  tone?: "dark" | "light";
+  className?: string;
+};
+
+function envVarName(slot: string) {
+  return `NEXT_PUBLIC_IMG_${slot.toUpperCase().replace(/-/g, "_")}`;
+}
+
+export default function PlaceholderImage({
+  slot,
+  prompt,
+  aspect,
+  alt,
+  tone = "dark",
+  className,
+}: PlaceholderImageProps) {
+  const imageUrl = process.env[envVarName(slot)];
+  const aspectRatio = aspect.replace("/", " / ");
+
+  if (imageUrl) {
+    return (
+      <div className={className} style={{ position: "relative", aspectRatio }}>
+        <Image src={imageUrl} alt={alt} fill style={{ objectFit: "cover" }} />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={className}
+      data-nano-prompt={prompt}
+      style={{
+        position: "relative",
+        aspectRatio,
+        background: tone === "dark" ? "var(--ink-2)" : "var(--paper)",
+        overflow: "hidden",
+      }}
+    >
+      <svg
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          opacity: tone === "dark" ? 0.08 : 0.05,
+        }}
+      >
+        <filter id={`noise-${slot}`}>
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.9"
+            numOctaves={2}
+            stitchTiles="stitch"
+          />
+        </filter>
+        <rect width="100%" height="100%" filter={`url(#noise-${slot})`} />
+      </svg>
+      <span
+        className="mono"
+        style={{ position: "relative", zIndex: 1, color: "var(--mute)" }}
+      >
+        [BANANA &middot; {slot}]
+      </span>
+      <span className="sr-only">{alt}</span>
+    </div>
+  );
+}
