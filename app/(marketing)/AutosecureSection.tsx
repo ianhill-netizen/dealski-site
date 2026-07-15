@@ -15,6 +15,9 @@ export default function AutosecureSection() {
             aspect={slot.aspect}
             alt={slot.alt}
             tone={slot.tone}
+            src={slot.src}
+            quality={85}
+            sizes="(max-width: 860px) 100vw, 45vw"
           />
           <div>
             <div className="section-eyebrow">The parent company</div>
