@@ -29,7 +29,7 @@ export default function AutosecureSection() {
             </p>
             <div className="parent-brands">
               <span>Dealski</span>
-              <span>&middot; <a href="https://vansales.com">Vansales.com</a></span>
+              <span>&middot; Vansales.com</span>
               <span>&middot; More soon</span>
             </div>
           </div>
